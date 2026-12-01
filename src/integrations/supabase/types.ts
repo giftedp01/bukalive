@@ -307,6 +307,7 @@ export type Database = {
           scheduled_at: string
           status: Database["public"]["Enums"]["event_status"]
           stay_url: string | null
+          stream_format: string
           sub_experiences: NonNullable<Json>
           subcategory: string | null
           title: string
@@ -344,6 +345,7 @@ export type Database = {
           scheduled_at: string
           status?: Database["public"]["Enums"]["event_status"]
           stay_url?: string | null
+          stream_format?: string
           sub_experiences?: NonNullable<Json>
           subcategory?: string | null
           title: string
@@ -380,6 +382,7 @@ export type Database = {
           scheduled_at?: string
           status?: Database["public"]["Enums"]["event_status"]
           stay_url?: string | null
+          stream_format?: string
           sub_experiences?: NonNullable<Json>
           subcategory?: string | null
           title?: string
