@@ -22,6 +22,7 @@ export type Database = {
           kind: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -53,6 +54,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -87,6 +89,7 @@ export type Database = {
           verification_status: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           business_type?: string
           category_id?: string | null
@@ -139,6 +142,7 @@ export type Database = {
           sent_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
@@ -192,6 +196,7 @@ export type Database = {
           summary: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           best_time?: string | null
           category_id?: string | null
@@ -244,6 +249,7 @@ export type Database = {
           source_updated_at: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -301,7 +307,7 @@ export type Database = {
           scheduled_at: string
           status: Database["public"]["Enums"]["event_status"]
           stay_url: string | null
-          sub_experiences: Json
+          sub_experiences: NonNullable<Json>
           subcategory: string | null
           title: string
           updated_at: string
@@ -309,6 +315,7 @@ export type Database = {
           viewer_count: number
           visit_url: string | null
         }
+        ComputedFields: never
         Insert: {
           book_url?: string | null
           booking_url?: string | null
@@ -337,7 +344,7 @@ export type Database = {
           scheduled_at: string
           status?: Database["public"]["Enums"]["event_status"]
           stay_url?: string | null
-          sub_experiences?: Json
+          sub_experiences?: NonNullable<Json>
           subcategory?: string | null
           title: string
           updated_at?: string
@@ -373,7 +380,7 @@ export type Database = {
           scheduled_at?: string
           status?: Database["public"]["Enums"]["event_status"]
           stay_url?: string | null
-          sub_experiences?: Json
+          sub_experiences?: NonNullable<Json>
           subcategory?: string | null
           title?: string
           updated_at?: string
@@ -405,6 +412,7 @@ export type Database = {
           summary: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -457,6 +465,7 @@ export type Database = {
           requester_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_budget_cents?: number | null
           created_at?: string
@@ -517,6 +526,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -554,6 +564,7 @@ export type Database = {
           purchased_at: string
           viewer_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           currency?: string
@@ -595,6 +606,7 @@ export type Database = {
           reporter_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string
@@ -640,6 +652,7 @@ export type Database = {
           item_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -663,6 +676,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -683,6 +697,7 @@ export type Database = {
           user_id: string
           watched_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           user_id: string
@@ -714,6 +729,7 @@ export type Database = {
           host_status: Database["public"]["Enums"]["host_status"] | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
