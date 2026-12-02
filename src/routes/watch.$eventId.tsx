@@ -474,7 +474,11 @@ function WatchPage() {
           ) : (
             <ClientOnly fallback={<Skeleton className="aspect-video w-full rounded-3xl" />}>
               <Suspense fallback={<Skeleton className="aspect-video w-full rounded-3xl" />}>
-                <LivePlayer eventId={event.id} subExperienceId={subExperienceId} />
+                <LivePlayer
+                  eventId={event.id}
+                  subExperienceId={subExperienceId}
+                  streamFormat={event.stream_format ?? "standard"}
+                />
               </Suspense>
             </ClientOnly>
           )}

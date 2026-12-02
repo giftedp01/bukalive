@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -16,12 +16,34 @@ import "@livekit/components-styles";
 
 import { Button } from "@/components/ui/button";
 import { createStreamIngress, getLiveKitToken } from "@/lib/livekit.functions";
+import { getStreamFormat, type StreamFormat } from "@/lib/stream-formats";
 
-function Stage() {
+const ImmersiveVideoStage = lazy(() =>
+  import("@/components/ImmersiveVideoStage").then((module) => ({
+    default: module.ImmersiveVideoStage,
+  })),
+);
+
+function Stage({ streamFormat }: { streamFormat: StreamFormat }) {
   const tracks = useTracks([Track.Source.Camera, Track.Source.ScreenShare], {
     onlySubscribed: false,
   });
   const track = tracks.find((t) => t.publication?.track);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const format = getStreamFormat(streamFormat);
+  const videoTrack = track?.publication?.track;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!format.immersive || !videoTrack || !video) return;
+    videoTrack.attach(video);
+    setVideoReady(true);
+    return () => {
+      videoTrack.detach(video);
+    };
+  }, [format.immersive, videoTrack]);
+
   if (!track) {
     return (
       <div className="grid h-full place-items-center px-6 text-center">
@@ -29,6 +51,23 @@ function Stage() {
           <Radio className="mx-auto h-10 w-10 opacity-80" aria-hidden />
           <p className="mt-3 font-display text-xl">Waiting for the host to go live…</p>
         </div>
+      </div>
+    );
+  }
+  if (format.immersive) {
+    return (
+      <div className="relative h-full w-full">
+        <video
+          ref={videoRef}
+          className="pointer-events-none absolute h-px w-px opacity-0"
+          autoPlay
+          muted
+          playsInline
+          aria-hidden="true"
+        />
+        <Suspense fallback={<div className="grid h-full place-items-center">Loading immersive viewer…</div>}>
+          <ImmersiveVideoStage video={videoReady ? videoRef.current : null} format={streamFormat} />
+        </Suspense>
       </div>
     );
   }
@@ -97,9 +136,11 @@ function ObsPanel({
 export default function LivePlayer({
   eventId,
   subExperienceId,
+  streamFormat = "standard",
 }: {
   eventId: string;
   subExperienceId?: string | undefined;
+  streamFormat?: StreamFormat;
 }) {
   const getToken = useServerFn(getLiveKitToken);
   const { data, error } = useQuery({
@@ -127,7 +168,7 @@ export default function LivePlayer({
             audio={false}
             className="relative h-full"
           >
-            <Stage />
+            <Stage streamFormat={streamFormat} />
             <RoomAudioRenderer />
             <StartAudio label="Tap to enable sound" className="absolute bottom-3 left-3" />
             {data.isHost && (

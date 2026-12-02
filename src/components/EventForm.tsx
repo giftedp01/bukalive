@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { type BukaEvent } from "@/lib/buka";
 import { useAuth } from "@/lib/auth";
 import { getVideoSource } from "@/lib/video";
+import { STREAM_FORMATS, type StreamFormat } from "@/lib/stream-formats";
 
 function toLocalInput(iso: string) {
   const date = new Date(iso);
@@ -52,6 +53,7 @@ export function EventForm({ event }: { event?: BukaEvent }) {
   const [eventType, setEventType] = useState<BukaEvent["event_type"]>(
     event?.event_type ?? "ticketed",
   );
+  const [streamFormat, setStreamFormat] = useState<StreamFormat>(event?.stream_format ?? "standard");
   const [coverPath, setCoverPath] = useState<string | null>(event?.cover_image_url ?? null);
   const [published, setPublished] = useState(event?.is_published ?? false);
   const [uploading, setUploading] = useState(false);
@@ -113,6 +115,7 @@ export function EventForm({ event }: { event?: BukaEvent }) {
         price_cents: eventType === "ticketed" ? Math.round(Number(price) * 100) || 0 : 0,
         currency: "ZAR",
         event_type: eventType,
+        stream_format: streamFormat,
         cover_image_url: coverPath,
         replay_url: normalizedReplayUrl || null,
         booking_url: normalizedBookingUrl || null,
@@ -190,6 +193,37 @@ export function EventForm({ event }: { event?: BukaEvent }) {
         />
         <p className="text-xs text-muted-foreground">
           Optional. Add a secure link where viewers can book this experience.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label>Live stream format</Label>
+        <RadioGroup
+          value={streamFormat}
+          onValueChange={(value) => setStreamFormat(value as StreamFormat)}
+          className="grid gap-3 sm:grid-cols-2"
+        >
+          {STREAM_FORMATS.map((format) => (
+            <label
+              key={format.value}
+              htmlFor={`stream-format-${format.value}`}
+              className="flex cursor-pointer items-start gap-3 rounded-lg border p-3"
+            >
+              <RadioGroupItem
+                id={`stream-format-${format.value}`}
+                value={format.value}
+                className="mt-0.5"
+              />
+              <span className="space-y-1 text-sm">
+                <span className="block font-medium">{format.label}</span>
+                <span className="block text-xs text-muted-foreground">{format.description}</span>
+              </span>
+            </label>
+          ))}
+        </RadioGroup>
+        <p className="text-xs text-muted-foreground">
+          Choose the layout sent by your camera or streaming software. Immersive options need a
+          matching equirectangular 180° or 360° feed.
         </p>
       </div>
 

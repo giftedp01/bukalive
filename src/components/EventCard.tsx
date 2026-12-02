@@ -20,6 +20,7 @@ import {
 import { destinationImage, destinationsQuery, type VerificationStatus } from "@/lib/destinations";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { getStreamFormat } from "@/lib/stream-formats";
 
 export function EventCard({
   event,
@@ -29,6 +30,7 @@ export function EventCard({
   compactCountdown?: boolean;
 }) {
   const phase = eventPhase(event);
+  const streamFormat = getStreamFormat(event.stream_format);
   const { user } = useAuth();
   const { data: destinations } = useQuery(destinationsQuery);
   const { data: ownsTicket, isLoading: ticketStatusLoading } = useQuery({
@@ -86,6 +88,9 @@ export function EventCard({
               </Badge>
             )}
             {event.is_sample && <SampleBadge />}
+            {streamFormat.immersive && (
+              <Badge variant="secondary">{streamFormat.badgeLabel}</Badge>
+            )}
           </div>
           <div className="absolute bottom-3 left-3 right-3 text-primary-foreground">
             <div className="flex items-center gap-1 text-xs font-medium">

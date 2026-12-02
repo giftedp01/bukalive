@@ -1,4 +1,5 @@
 import { TOURISM_CATEGORIES } from "@/data/categories";
+import type { StreamFormat } from "@/lib/stream-formats";
 
 export const CATEGORIES = [
   { value: "safari", label: "Safari" },
@@ -81,6 +82,7 @@ export type BukaEvent = {
   latitude?: number | null;
   longitude?: number | null;
   viewer_count?: number;
+  stream_format?: StreamFormat;
   replay_url?: string | null;
   booking_url?: string | null;
   is_sample?: boolean;

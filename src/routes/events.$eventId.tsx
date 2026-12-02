@@ -31,6 +31,7 @@ import {
   type BukaEvent,
 } from "@/lib/buka";
 import { trackEvent } from "@/lib/track";
+import { getStreamFormat } from "@/lib/stream-formats";
 
 export const Route = createFileRoute("/events/$eventId")({
   head: () => ({
@@ -267,6 +268,9 @@ function EventDetail() {
               </Badge>
             )}
             {phase === "ended" && <Badge variant="secondary">Ended</Badge>}
+            {getStreamFormat(event.stream_format).immersive && (
+              <Badge variant="secondary">{getStreamFormat(event.stream_format).badgeLabel}</Badge>
+            )}
           </div>
           <h1 className="font-display text-3xl sm:text-4xl">{event.title}</h1>
           <div className="mt-2 flex flex-wrap gap-4 text-sm">
