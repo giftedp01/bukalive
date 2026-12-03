@@ -222,8 +222,9 @@ export function EventForm({ event }: { event?: BukaEvent }) {
           ))}
         </RadioGroup>
         <p className="text-xs text-muted-foreground">
-          Choose the layout sent by your camera or streaming software. Immersive options need a
-          matching equirectangular 180° or 360° feed.
+          Choose the layout sent by your camera or streaming software. Immersive options map a
+          matching equirectangular 180° or 360° feed; they do not convert flat or differently packed
+          video.
         </p>
       </div>
 
