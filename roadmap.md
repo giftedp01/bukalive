@@ -9,5 +9,5 @@
 - [x] Phase 4: experience description translation (10 languages, cached)
 - [ ] Phase 4: live audio captions (needs stream transcription)
 - [ ] Phase 4:, booking provider architecture
-- [ ] Phase 4: standard, 360° mono, VR180 stereo, and 360° stereo stream formats with headset playback
+- [x] Phase 4: standard, 360° mono, VR180 stereo, and 360° stereo stream formats with headset playback
 - [ ] Rotate LiveKit secret (user)

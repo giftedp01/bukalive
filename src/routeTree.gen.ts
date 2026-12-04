@@ -18,7 +18,6 @@ import { Route as HostRouteImport } from './routes/host'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as RequestLivestreamRouteImport } from './routes/request-livestream'
 import { Route as TicketsRouteImport } from './routes/tickets'
-import { Route as XrTestRouteImport } from './routes/xr-test'
 import { Route as BusinessesSlugRouteImport } from './routes/businesses.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
@@ -73,11 +72,6 @@ const RequestLivestreamRoute = RequestLivestreamRouteImport.update({
 const TicketsRoute = TicketsRouteImport.update({
   id: '/tickets',
   path: '/tickets',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const XrTestRoute = XrTestRouteImport.update({
-  id: '/xr-test',
-  path: '/xr-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessesSlugRoute = BusinessesSlugRouteImport.update({
@@ -141,7 +135,6 @@ export interface FileRoutesByFullPath {
   '/map': typeof MapRoute
   '/request-livestream': typeof RequestLivestreamRoute
   '/tickets': typeof TicketsRoute
-  '/xr-test': typeof XrTestRoute
   '/businesses/$slug': typeof BusinessesSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -162,7 +155,6 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/request-livestream': typeof RequestLivestreamRoute
   '/tickets': typeof TicketsRoute
-  '/xr-test': typeof XrTestRoute
   '/businesses/$slug': typeof BusinessesSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -185,7 +177,6 @@ export interface FileRoutesById {
   '/map': typeof MapRoute
   '/request-livestream': typeof RequestLivestreamRoute
   '/tickets': typeof TicketsRoute
-  '/xr-test': typeof XrTestRoute
   '/businesses/$slug': typeof BusinessesSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -209,7 +200,6 @@ export interface FileRouteTypes {
     | '/map'
     | '/request-livestream'
     | '/tickets'
-    | '/xr-test'
     | '/businesses/$slug'
     | '/destinations/$slug'
     | '/events/$eventId'
@@ -230,7 +220,6 @@ export interface FileRouteTypes {
     | '/map'
     | '/request-livestream'
     | '/tickets'
-    | '/xr-test'
     | '/businesses/$slug'
     | '/destinations/$slug'
     | '/events/$eventId'
@@ -252,7 +241,6 @@ export interface FileRouteTypes {
     | '/map'
     | '/request-livestream'
     | '/tickets'
-    | '/xr-test'
     | '/businesses/$slug'
     | '/destinations/$slug'
     | '/events/$eventId'
@@ -275,7 +263,6 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   RequestLivestreamRoute: typeof RequestLivestreamRoute
   TicketsRoute: typeof TicketsRoute
-  XrTestRoute: typeof XrTestRoute
   BusinessesSlugRoute: typeof BusinessesSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   EventsEventIdRoute: typeof EventsEventIdRoute
@@ -347,13 +334,6 @@ declare module '@tanstack/react-router' {
       path: '/tickets'
       fullPath: '/tickets'
       preLoaderRoute: typeof TicketsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/xr-test': {
-      id: '/xr-test'
-      path: '/xr-test'
-      fullPath: '/xr-test'
-      preLoaderRoute: typeof XrTestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/businesses/$slug': {
@@ -455,7 +435,6 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   RequestLivestreamRoute: RequestLivestreamRoute,
   TicketsRoute: TicketsRoute,
-  XrTestRoute: XrTestRoute,
   BusinessesSlugRoute: BusinessesSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   EventsEventIdRoute: EventsEventIdRoute,
